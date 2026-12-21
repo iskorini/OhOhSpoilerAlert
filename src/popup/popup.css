@@ -1,0 +1,126 @@
+body {
+  width: 280px;
+  margin: 0;
+  padding: 14px 16px 12px;
+  background: #181818;
+  color: #f1f1f1;
+  font: 13px/1.4 "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.tag {
+  margin-left: 4px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #d62828;
+  font-size: 11px;
+  vertical-align: 1px;
+}
+
+/* --- Interruttore --------------------------------------------------------- */
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #242424;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.switch-row input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.switch {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  border-radius: 11px;
+  background: #555;
+  transition: background 0.15s;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+
+.switch-row input:checked + .switch {
+  background: #d62828;
+}
+
+.switch-row input:checked + .switch::after {
+  transform: translateX(16px);
+}
+
+.switch-row input:focus-visible + .switch {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* --- Contatore ------------------------------------------------------------ */
+
+.stats {
+  margin: 14px 0 10px;
+  text-align: center;
+}
+
+.counter__value {
+  display: block;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.counter__label {
+  color: #aaa;
+}
+
+.note {
+  min-height: 1.4em;
+  margin: 8px 0 0;
+  color: #aaa;
+  font-size: 12px;
+}
+
+footer {
+  border-top: 1px solid #333;
+  padding-top: 10px;
+  text-align: center;
+}
+
+.link {
+  border: 0;
+  background: none;
+  color: #6ea8ff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
