@@ -1,0 +1,116 @@
+/*
+ * Stili iniettati su youtube.com.
+ * Si appoggiano solo ad attributi data-osa-* e classi .osa-* messi dallo
+ * script: nessun selettore di YouTube qui (quelli stanno in selectors.js).
+ */
+
+:root {
+  --osa-blur: 22px;
+  --osa-accent: #ff4d4d;
+}
+
+/* --- Blur ----------------------------------------------------------------- */
+
+[data-osa-state="blurred"] [data-osa-blur],
+[data-osa-state="blurred"][data-osa-blur-all] > :not(.osa-overlay) {
+  filter: blur(var(--osa-blur)) saturate(0.5) !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  transition: filter 0.15s ease;
+}
+
+/* Il contenitore dell'overlay deve essere posizionato. */
+[data-osa-positioned] {
+  position: relative !important;
+}
+
+/* --- Overlay -------------------------------------------------------------- */
+
+.osa-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10; /* sopra la card, ma sotto la barra di YouTube e i menu */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 2px dashed rgba(255, 77, 77, 0.85);
+  border-radius: 12px;
+  background: rgba(15, 15, 15, 0.55);
+  color: #fff;
+  font: 500 14px/1.3 "Roboto", "Segoe UI", Arial, sans-serif;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.osa-overlay:hover,
+.osa-overlay:focus-visible {
+  background: rgba(15, 15, 15, 0.7);
+  border-color: var(--osa-accent);
+  outline: none;
+}
+
+.osa-overlay__icon {
+  font-size: 26px;
+  line-height: 1;
+  color: var(--osa-accent);
+}
+
+.osa-overlay__label {
+  font-weight: 700;
+  font-size: 15px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.osa-overlay__hint {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+/* Versione compatta: sidebar, Shorts, elementi del player. */
+.osa-overlay--compact {
+  gap: 2px;
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.osa-overlay--compact .osa-overlay__icon {
+  font-size: 16px;
+}
+
+.osa-overlay--compact .osa-overlay__label {
+  font-size: 12px;
+}
+
+.osa-overlay--compact .osa-overlay__hint {
+  font-size: 10px;
+}
+
+/* --- Toast (avvisi autoplay) ---------------------------------------------- */
+
+.osa-toast {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 2147483600;
+  max-width: 380px;
+  padding: 10px 14px;
+  border-left: 4px solid var(--osa-accent);
+  border-radius: 8px;
+  background: #212121;
+  color: #fff;
+  font: 400 13px/1.4 "Roboto", "Segoe UI", Arial, sans-serif;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  animation: osa-toast-in 0.2s ease-out;
+}
+
+@keyframes osa-toast-in {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>OhOhSpoilerAlert</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <img src="../../icons/icon32.png" alt="" width="24" height="24">
+    <h1>OhOhSpoilerAlert <span class="tag">GTA VI</span></h1>
+  </header>
+
+  <label class="switch-row">
+    <span>Protezione spoiler</span>
+    <input type="checkbox" id="enabled" role="switch">
+    <span class="switch" aria-hidden="true"></span>
+  </label>
+
+  <section class="stats" id="stats" aria-live="polite">
+    <div class="counter">
+      <span class="counter__value" id="blurred">–</span>
+      <span class="counter__label">video oscurati in questa pagina</span>
+    </div>
+    <p class="note" id="note"></p>
+  </section>
+
+  <footer>
+    <button type="button" id="open-options" class="link">Parole chiave e impostazioni…</button>
+  </footer>
+
+  <script src="../shared/defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

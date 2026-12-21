@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="128" height="128">
+  <!-- Sorgente vettoriale dell'icona (le PNG si rigenerano con tools/genera-icone.py) -->
+  <rect x="4" y="4" width="92" height="92" rx="22" fill="#d62828"/>
+  <polygon points="37,27 37,73 76,50" fill="#fff"/>
+  <line x1="20" y1="20" x2="80" y2="80" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
+  <line x1="20" y1="20" x2="80" y2="80" stroke="#1b1b1b" stroke-width="10" stroke-linecap="round"/>
+</svg>

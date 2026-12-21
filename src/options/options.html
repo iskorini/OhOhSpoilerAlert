@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>OhOhSpoilerAlert – Impostazioni</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header class="header">
+      <img src="../../icons/icon48.png" alt="" width="40" height="40">
+      <div>
+        <h1>OhOhSpoilerAlert <span class="tag">GTA VI</span></h1>
+        <p class="subtitle">Una voce per riga. Maiuscole, accenti e separatori (- _ .) vengono ignorati.
+          Le modifiche si applicano a YouTube appena salvi, senza ricaricare.</p>
+      </div>
+    </header>
+
+    <label class="toggle">
+      <input type="checkbox" id="enabled">
+      Protezione attiva
+    </label>
+
+    <form id="form" autocomplete="off">
+      <section class="card">
+        <h2>Parole chiave</h2>
+        <div class="grid">
+          <label>
+            <span class="label">Parole chiave forti</span>
+            <span class="help">Bastano da sole (nel titolo o nel nome del canale).</span>
+            <textarea id="keywords" rows="10" spellcheck="false"></textarea>
+          </label>
+          <label>
+            <span class="label">Parole chiave contestuali</span>
+            <span class="help">Scattano solo se nello stesso titolo c'è anche un termine di contesto.</span>
+            <textarea id="contextKeywords" rows="10" spellcheck="false"></textarea>
+          </label>
+          <label>
+            <span class="label">Termini di contesto (GTA / Rockstar)</span>
+            <span class="help">Rendono valide le parole contestuali.</span>
+            <textarea id="contextTerms" rows="10" spellcheck="false"></textarea>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Canali bloccati</h2>
+        <label>
+          <span class="help">Nome del canale, <code>@handle</code>, ID <code>UC…</code> o URL del canale. Tutti i loro video vengono oscurati.</span>
+          <textarea id="blockedChannels" rows="5" spellcheck="false"></textarea>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Whitelist</h2>
+        <div class="grid grid--2">
+          <label>
+            <span class="label">Parole / frasi</span>
+            <span class="help">Se il titolo le contiene, il video non viene mai oscurato.</span>
+            <textarea id="whitelistWords" rows="5" spellcheck="false"></textarea>
+          </label>
+          <label>
+            <span class="label">ID video o URL</span>
+            <span class="help">Es. <code>dQw4w9WgXcQ</code> o <code>https://www.youtube.com/watch?v=…</code></span>
+            <textarea id="whitelistVideoIds" rows="5" spellcheck="false"></textarea>
+          </label>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button type="submit" class="primary">Salva</button>
+        <button type="button" id="reset">Ripristina predefiniti</button>
+        <span id="status" class="status" role="status"></span>
+      </div>
+    </form>
+
+    <section class="card">
+      <h2>Prova un titolo</h2>
+      <p class="help">Usa le liste così come sono scritte qui sopra (anche se non ancora salvate).</p>
+      <div class="grid grid--2">
+        <label>
+          <span class="label">Titolo</span>
+          <input type="text" id="test-title" placeholder="Es. Jason e Lucia nel nuovo trailer GTA">
+        </label>
+        <label>
+          <span class="label">Canale (facoltativo)</span>
+          <input type="text" id="test-channel" placeholder="Es. Rockstar Games">
+        </label>
+      </div>
+      <p id="test-result" class="test-result"></p>
+    </section>
+  </main>
+
+  <script src="../shared/defaults.js"></script>
+  <script src="../shared/detector.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
